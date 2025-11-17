@@ -1,0 +1,4 @@
+Django==5.2.5
+mysqlclient
+gunicorn
+django-import-export==4.3.9

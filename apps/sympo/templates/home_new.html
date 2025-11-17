@@ -1,0 +1,631 @@
+{% load socialaccount %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Paper Presentation - Aakaar | IIT Bombay</title>
+    <meta name="description" content="Aakaar, IIT Bombay presents a Paper Presentation under the umbrella of 7th edition of the International Civil Engineering Symposium (ICES) with the prime motive of encouraging research enthusiasts in Civil Engineering to engage in vigorous research and take Civil Engineering to a whole new level. The ICES’ Paper Presentation is a forum for young and promising students enthusiastic about research to present their work in front of some of the most experienced professors in the country, civil engineering leaders and industrialists.">
+    <meta name="keywords" content="Aakaar, Paper Presentation, Presentation, Research Presentation, Oral Presentation, Research, Civil Engineering Research, IIT, IITB, IIT Bombay, Technical Festival, Asia’s largest, Pan India, Civil, Civil Engineering, Symposium, International Civil Engineering Symposium, Symposium, Civil Engineering Symposium, Department Festival, Festival, Civil Engineering IIT Bombay, experiment, science, investigate, investigation, probe, Innovation, Scientific, Tech, Event, India, Bombay, Mumbai, Technology, Indian Institute of Technology, Opportunity, B.Tech, M.Tech, PhD, tech festival, Explore, knowledge, chance, Dream Construct, offline, Paper Presentation - Aakaar | IIT Bombay, prizes">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'fevicon/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'fevicon/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'fevicon/favicon-16x16.png' %}">
+    <link rel="manifest" href=" {% static 'fevicon/site.webmanifest' %}">
+    <link rel="mask-icon" href="{% static 'fevicon/safari-pinned-tab.svg' %}" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* All of your CSS content remains exactly the same... */
+        
+        /* --- Copied Modern Styles --- */
+        :root {
+            --color-bg: #111111;
+            --color-text: #EAEAEA;
+            --color-text-muted: #a0a0a0;
+            --color-primary: #9D00FF; /* Vibrant Purple */
+            --color-primary-light: #bb63ff;
+            --color-border: #444444;
+            --font-base: "Bai Jamjuree", sans-serif;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-base);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        .text-brand { color: var(--color-primary) !important; }
+        a { color: var(--color-primary); text-decoration: none; transition: all 0.3s ease; }
+        a:hover { color: var(--color-primary-light); }
+
+        section { padding-top: 120px; padding-bottom: 120px; }
+        .full-height { min-height: 100vh; display: flex; align-items: center; justify-content: center;}
+        main#content-wrapper { padding-left: 110px; }
+
+        .navbar { background-color: rgba(17, 17, 17, 0.8) !important; backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-border); }
+        .navbar-brand img { height: 50px !important; width: auto; max-width: 150px; }
+        
+        .card-custom {
+            background-color: rgba(34, 34, 34, 0.5);
+            border: 1px solid var(--color-border);
+            height: 100%;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-custom:hover { transform: translateY(-5px); border-color: var(--color-primary);}
+        .card-custom p { flex-grow: 1; color: var(--color-text-muted); }
+        .card-custom h2, .card-custom h3, .card-custom h4, .card-custom h5 { margin-bottom: 1rem; }
+
+        .btn-brand {
+            background-color: var(--color-primary);
+            color: #fff !important; border: none; font-weight: 600; border-radius: 0.5rem;
+            padding: 14px 32px; font-size: 1rem; text-transform: uppercase; transition: all 0.3s ease;
+        }
+        .btn-brand:hover { background-color: var(--color-primary-light); transform: translateY(-2px); }
+        .btn-outline-light { border-color: var(--color-border); color: var(--color-text);}
+        .btn-outline-light:hover { background-color: var(--color-primary); border-color: var(--color-primary); color: #fff;}
+        .btn-danger.disabled, .btn-danger:disabled { background-color: #555; border-color: #555; opacity: 0.7;}
+
+
+        footer { background-color: #000; color: var(--color-text-muted); border-top: 1px solid var(--color-border); padding: 2.5rem 0; }
+        .social-icons a { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background-color: #222; border-radius: 50%; font-size: 18px; color: #fff; margin: 0 5px; }
+        .social-icons a:hover { background-color: var(--color-primary); }
+        
+        /* Sidebar */
+        .sidebar-nav {
+            position: fixed; top: 50%; left: 15px; transform: translateY(-50%); width: 90px;
+            background: rgba(34, 34, 34, 0.7); backdrop-filter: blur(10px); z-index: 1050;
+            display: flex; flex-direction: column; align-items: center; padding: 24px 0;
+            border-radius: 16px; border: 1px solid var(--color-border);
+        }
+        .sidebar-links { display: flex; flex-direction: column; gap: 24px; width: 100%; align-items: center; }
+        .sidebar-link { display: flex; flex-direction: column; align-items: center; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; transition: background 0.2s, color 0.2s; padding: 8px 0; border-radius: 8px; width: 100%; text-align: center; }
+        .sidebar-link:hover, .sidebar-link:focus { background: var(--color-primary); color: #fff; }
+        .sidebar-icon.large-letter { font-size: 2rem; font-weight: bold; }
+        .sidebar-text { font-size: 12px; }
+
+        @media (max-width: 1200px) { 
+            .sidebar-nav { display: none; } 
+            main#content-wrapper { padding-left: 0; }
+        }
+
+        /* --- Page Specific Styles --- */
+
+        /* Incentives - Icon Box Style */
+        .incentive-item { text-align: center; }
+        .incentive-icon {
+            width: 80px; height: 80px; margin: 0 auto 1.5rem auto;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: #fff; border-radius: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; transition: all 0.3s ease;
+            transform: rotate(45deg);
+        }
+        .incentive-icon i { transform: rotate(-45deg); }
+        .incentive-item:hover .incentive-icon { transform: rotate(0deg) scale(1.1); }
+        .incentive-item h3 { margin-bottom: 0.5rem; color: var(--color-text); }
+        .incentive-item p { color: var(--color-text-muted); }
+
+        /* Topics List - Using Card */
+        .topics-list .card-custom { padding: 1.5rem; }
+        .topics-list ul { list-style: none; padding-left: 0; }
+        .topics-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+        }
+        .topics-list li:last-child { border-bottom: none; }
+        .topics-list i {
+            color: var(--color-primary);
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        /* FAQ Accordion */
+        .accordion-button { background-color: #222; color: var(--color-text); font-weight: 600; border: none; box-shadow: none; }
+        .accordion-button:not(.collapsed) { background-color: var(--color-primary); color: #fff; }
+        .accordion-button::after { 
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+        .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            transform: rotate(-180deg);
+        }
+        .accordion-item { background-color: transparent; border: 1px solid var(--color-border); margin-bottom: 1rem; border-radius: 0.5rem; overflow: hidden;}
+        .accordion-body { background-color: rgba(34,34,34,0.3); color: var(--color-text-muted); padding: 1.5rem;}
+        
+        /* Contact Section */
+        .team-member { text-align: center; }
+        .team-member img { 
+            width: 180px; height: 180px; object-fit: cover; border-radius: 50%; 
+            border: 4px solid var(--color-border); margin-bottom: 1rem; 
+        }
+        .team-member h4 { color: var(--color-text); margin-bottom: 0.25rem; }
+        .team-member p { color: var(--color-primary); font-weight: 500; margin-bottom: 1rem; }
+        .contact-socials a { font-size: 1.5rem; margin: 0 0.5rem; color: var(--color-text-muted); }
+        .contact-socials a:hover { color: var(--color-primary); }
+
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <aside id="sidebar-nav" class="sidebar-nav">
+        <nav class="sidebar-links">
+            <a href="{% url 'events:index' %}" class="sidebar-link">
+                <span class="sidebar-icon large-letter">E</span>
+                <span class="sidebar-text">EVENTS</span>
+            </a>
+            <a href="{% url 'compi:index' %}" class="sidebar-link">
+                <span class="sidebar-icon large-letter">C</span>
+                <span class="sidebar-text">COMPI</span>
+            </a>
+            <a href="{% url 'sympo:index' %}" class="sidebar-link">
+                <span class="sidebar-icon large-letter">S</span>
+                <span class="sidebar-text">SYMPO</span>
+            </a>
+        </nav>
+    </aside>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="https://aakaar.org.in/">
+                 <img src="static/Collection-1.png" alt="Aakaar Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                 <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#incentive" class="nav-link">Incentives</a></li>
+                    <li class="nav-item"><a href="#faq" class="nav-link">FAQ</a></li>
+
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+               
+            </div>
+        </div>
+    </nav> 
+    
+    <main id="content-wrapper">
+
+        <section id="hero" class="full-height text-center">
+            <div class="container">
+                <div class="row" data-aos="fade-up">
+                    <div class="col-lg-10 mx-auto">
+                        <h1 class="display-3 fw-bold">Paper <span class="text-brand">Presentation</span></h1>
+                        <p class="lead mt-4 mb-5">Present your research to peers, professors, and industry leaders at the International Civil Engineering Symposium.</p>
+                        <button class="btn btn-danger btn-lg disabled" style="background-color: #555; border-color: #555;">Coming soon</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-ices">
+            <div class="container" data-aos="fade-up">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="display-5 fw-bold">About <span class="text-brand">ICES</span></h1>
+                        <p class="mt-4">
+                            Aakaar IIT Bombay is proud to launch its Tenth <span class="fw-bold">International Civil Engineering Symposium (ICES)</span>. ICES acts as a platform to exchange ideas and scientific knowledge through intense professional interaction among aspiring civil engineering researchers inclined toward discovering, learning and innovating new domains. We believe this leads to fruitful germination of collaborative research work.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-paper" class="bg-darker"> <div class="container" data-aos="fade-up">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="display-5 fw-bold">About <span class="text-brand">Paper Presentation</span></h1>
+                         <p class="mt-4">
+                            The Symposium Paper Presentation is a forum for young, promising students to showcase their research to experienced professors, industry leaders, and peers. If you feel your research paper has something extraordinary, Aakaar invites you to present it at this formal conference.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="motive">
+            <div class="container" data-aos="fade-up">
+                <div class="row text-center mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <h1 class="display-5 fw-bold">Our <span class="text-brand">Motive</span></h1>
+                    </div>
+                </div>
+                <div class="row gy-4">
+                    <div class="col-lg-3 col-sm-6" data-aos="fade-up">
+                        <div class="card-custom text-center h-100">
+                            <i class="bi bi-lightbulb-fill fs-1 text-brand mb-3"></i>
+                            <h5>Encourage Research</h5>
+                            <p>Promote and support research in Civil Engineering.</p>
+                        </div>
+                    </div>
+                     <div class="col-lg-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-custom text-center h-100">
+                           <i class="bi bi-people-fill fs-1 text-brand mb-3"></i>
+                            <h5>Bring Together</h5>
+                            <p>Connect Academia, Industry Professionals, and Scholars.</p>
+                        </div>
+                    </div>
+                     <div class="col-lg-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-custom text-center h-100">
+                            <i class="bi bi-arrow-repeat fs-1 text-brand mb-3"></i>
+                            <h5>Exchange Ideas</h5>
+                            <p>Provide a platform for exchanging ideas & collaboration.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-custom text-center h-100">
+                            <i class="bi bi-easel2-fill fs-1 text-brand mb-3"></i>
+                            <h5>Give Exposure</h5>
+                            <p>Offer researchers a stage to present at a formal conference.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="incentive" class="bg-darker"> <div class="container" data-aos="fade-up">
+                 <div class="row text-center mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <h1 class="display-5 fw-bold">Key <span class="text-brand">Incentives</span></h1>
+                    </div>
+                </div>
+                <div class="row gy-5">
+                    <div class="col-md-4" data-aos="fade-up">
+                        <div class="incentive-item">
+                            <div class="incentive-icon"><i class="bi bi-trophy-fill"></i></div>
+                            <h3>Prizes</h3>
+                            <p>Get a chance to win cash prizes worth INR 50k+</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="incentive-item">
+                            <div class="incentive-icon"><i class="bi bi-chat-left-text-fill"></i></div>
+                            <h3>Feedback</h3>
+                            <p>Receive reviews from a prominent judging panel.</p>
+                        </div>
+                    </div>
+                     <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="incentive-item">
+                            <div class="incentive-icon"><i class="bi bi-journal-check"></i></div>
+                            <h3>Publication</h3>
+                            <p>Top 3 research works published in Aakaar Magazine.</p>
+                        </div>
+                    </div>
+                     <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="incentive-item">
+                            <div class="incentive-icon"><i class="bi bi-person-lines-fill"></i></div>
+                             <h3>Interaction</h3>
+                            <p>Chance to interact with IITB professors and industrialists.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                        <div class="incentive-item">
+                            <div class="incentive-icon"><i class="bi bi-patch-check-fill"></i></div>
+                            <h3>Certification</h3>
+                            <p>Get Certified by Aakaar, IIT Bombay.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                        <div class="incentive-item">
+                            <div class="incentive-icon"><i class="bi bi-file-earmark-person-fill"></i></div>
+                            <h3>Resume Point</h3>
+                            <p>Adds significant value to your resume.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="abstract">
+            <div class="container" data-aos="fade-up">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="display-5 fw-bold">Call for <span class="text-brand">Abstracts</span></h1>
+                        <p class="mt-4">
+                            An abstract is a concise version of your research, focusing on the essentials. It should allow reviewers to discern the nature, significance, approach, and results or progress of your research.
+                        </p>
+                    </div>
+                </div>
+                 <div class="row justify-content-center mt-5">
+                    <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-custom topics-list">
+                            <h4 class="text-center mb-4">Abstracts are invited on any of the following topics:</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><i class="bi bi-building"></i>Construction Management & Methods</li>
+                                        <li><i class="bi bi-bricks"></i>Concrete Technology & Building Materials</li>
+                                        <li><i class="bi bi-water"></i>Hydraulic and Water Resources Engineering/Ocean Engineering</li>
+                                        <li><i class="bi bi-layers-half"></i>Geotechnical Engineering</li>
+                                         <li><i class="bi bi-globe-americas"></i>Remote Sensing (GPS/GIS)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><i class="bi bi-border-style"></i>Structural Engineering</li>
+                                        <li><i class="bi bi-sign-turn-right-fill"></i>Transportation Engineering</li>
+                                        <li><i class="bi bi-tree-fill"></i>Environmental Engineering</li>
+                                        <li><i class="bi bi-houses-fill"></i>Architecture, Infrastructure & Urban Science</li>
+                                    </ul>
+                                </div>
+                            </div>
+                             <p class="text-center mt-4 fw-bold">Note: Please follow 'Abstract submission guidelines’. Abstracts not adhering will be turned down.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="faq">
+            <div class="container" data-aos="fade-up">
+                <div class="row text-center mb-5">
+                    <div class="col-lg-8 mx-auto">
+                        <h1 class="display-5 fw-bold">Frequently Asked <span class="text-brand">Questions</span></h1>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading0">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse0" aria-expanded="false" aria-controls="collapse0">
+                                        Who is eligible to participate?
+                                    </button>
+                                </h2>
+                                <div id="collapse0" class="accordion-collapse collapse" aria-labelledby="heading0" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        All undergraduate and postgraduate (B.Techs, M.Techs, Dual Degree students, PhDs) students undertaking research work in the field of civil engineering are eligible.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading1">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapse1">
+                                        My topic isn't listed, can I participate?
+                                    </button>
+                                </h2>
+                                <div id="collapse1" class="accordion-collapse collapse" aria-labelledby="heading1" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes. Select the category which fits the most to your field of research.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                       What is the procedure for application?
+                                    </button>
+                                </h2>
+                                <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Go through the Abstract submission guidelines carefully. After this, go to the Registrations section, fill out the form completely and upload the Abstract and Authentication letter while registering. (Registration is currently closed).
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                       Is the authentication letter compulsory?
+                                    </button>
+                                </h2>
+                                <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Yes, it is mandatory to attach the authentication letter signed by the faculty/mentor, failing which your paper will be rejected. It serves as proof of your research work.
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading4">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                       Who should attend?
+                                    </button>
+                                </h2>
+                                <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Researchers, technical staff, educators, professionals, or anyone interested in new civil engineering research. Visitors (not presenting) can register via a 'Visitor Form' (no fee).
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading5">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                       Can I register for two projects?
+                                    </button>
+                                </h2>
+                                <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Yes, you can register. We highly recommend that one of your projects is a group project with other students.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading6">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false" aria-controls="collapse6">
+                                       What if my research work is not yet finished?
+                                    </button>
+                                </h2>
+                                <div id="collapse6" class="accordion-collapse collapse" aria-labelledby="heading6" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Yes, students can present research that is still in progress. As long as it has sufficient content to be displayed in the presentation, it is perfectly acceptable.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading7">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7" aria-expanded="false" aria-controls="collapse7">
+                                       How will I receive updates about the Symposium?
+                                    </button>
+                                </h2>
+                                <div id="collapse7" class="accordion-collapse collapse" aria-labelledby="heading7" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Updates via social media (Facebook, Instagram, Twitter), Website, and Email for important news. Check regularly.
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading8">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false" aria-controls="collapse8">
+                                       I need to amend my submitted abstract. What should I do?
+                                    </button>
+                                </h2>
+                                <div id="collapse8" class="accordion-collapse collapse" aria-labelledby="heading8" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Changes can be made within the deadline. Do not register again. Mail your query to a Symposium Manager.
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading9">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="false" aria-controls="collapse9">
+                                       Who reviews the abstracts?
+                                    </button>
+                                </h2>
+                                <div id="collapse9" class="accordion-collapse collapse" aria-labelledby="heading9" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                       Abstracts are reviewed by a committee comprising faculty members from the Civil Engineering Department, IIT Bombay.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contact">
+            <div class="container">
+                <div class="row text-center pb-4" data-aos="fade-up">
+                    <div class="col-lg-8 mx-auto">
+                        <h1 class="display-5 fw-bold">Contact <span class="text-brand">Us</span></h1>
+                    </div>
+                </div>
+                <div class="row gy-4 justify-content-center mt-4">
+                    <div class="col-lg-4 col-sm-6" data-aos="fade-up">
+                        <div class="team-member">
+                            <div class="team-member-img">
+                                <img src="apps/sympo/images/WhatsApp Image 2025-11-15 at 10.33.34_b69e3a4e.jpg" alt="Dunggam Gao">
+                            </div>
+                            <div class="team-member-info">
+                                <h5 class="mb-0">Dunggam Gao</h5>
+                                <p class="mb-2">Symposium Manager</p>
+                                <div class="social-icons">
+                                    <a href="tel:9362607727 "><i class="bi bi-telephone-fill"></i></a>
+                                    <a href="mailto:symposium@aakaariitb.org.in"><i class="bi bi-envelope-fill"></i></a>
+                                    <a href="https://www.linkedin.com/in/dunggam-gao-1504462b4/"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                         <div class="team-member">
+                            <div class="team-member-img">
+                                <img src="apps/sympo/images/generated-image (2).png" alt="Anand">
+
+                            </div>
+                            <div class="team-member-info">
+                                <h5 class="mb-0">Anand</h5>
+                                <p class="mb-2">Symposium Manager</spp>
+                                <div class="social-icons">
+                                    <a href="tel:9785220930"><i class="bi bi-telephone-fill"></i></a>
+                                    <a href="mailto:symposium@aakaariitb.org.in"><i class="bi bi-envelope-fill"></i></a>
+                                    <a href=""><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-4 justify-content-between align-items-center">
+                <div class="col-auto">
+                    <p class="mb-0">© Aakaar, IIT Bombay 2025</p> </div>
+                <div class="col-auto social-icons">
+                    <a href="https://www.instagram.com/aakaar_iitbombay/" target="_blank"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com/AakaariitBombay" target="_blank"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.linkedin.com/company/aakaariitb/" target="_blank"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                offset: 100,
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+            });
+
+            if (document.getElementById('particles-js')) {
+                particlesJS('particles-js', 
+                {
+                  "particles": {
+                    "number": { "value": 50, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": "#9D00FF" }, // Purple particles
+                    "shape": { "type": "circle" },
+                    "opacity": { "value": 0.5, "random": true },
+                    "size": { "value": 3, "random": true }, // Slightly smaller particles
+                    "line_linked": { "enable": false },
+                    "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+                  },
+                  "interactivity": {
+                    "detect_on": "canvas",
+                    "events": { "onhover": { "enable": true, "mode": "bubble" }, "onclick": { "enable": false }, "resize": true },
+                    "modes": { "bubble": { "distance": 250, "size": 5, "duration": 2, "opacity": 0.8, "speed": 3 } }
+                  },
+                  "retina_detect": true
+                });
+            }
+        });
+    </script>
+</body>
+</html>

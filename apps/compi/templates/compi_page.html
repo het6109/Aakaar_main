@@ -1,0 +1,578 @@
+{% load socialaccount %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aakaar in its 16th edition is all set to scale new prominences with many competitions. Competitions such as Bridge-It, Conquer-It, Civil Engineering National Exhibition, and LOGiQ are conducted by Aakaar all year around, letting students challenge and enhance their practical skills and knowledge. Competitions present an exceptional platform for aspiring civil engineers to explore and understand about the vastness of the stream. It instigates students to innovate, create, and learn better.
+    ">
+    <meta name="keywords" content="Aakaar, LogiQ, Online Quiz, Civil Engineering Quiz, Civil Engineering online quiz, Quiz, IIT, IITB, IIT Bombay, Technical Festival, Asia’s largest, Pan India, Civil, Civil Engineering, Competition, Civil Engineering Competition, Department Festival, Festival, Civil Engineering IIT Bombay, Civil Engineering questions, Innovation, Engineering, Tech, Event, India, Nation level Quiz, Bombay, Mumbai, Technology, Indian Institute of Technology, Opportunity, B.Tech, M.Tech, PhD, diploma, tech festival, Explore, knowledge, chance, online, LogiQ - Aakaar | IIT Bombay, prizes, explore, civil, Aakaar IITB, Aakaar 15th Edition, Aakaar IIT Bombay
+    ">
+    <title>Competitions - Aakaar | IIT Bombay</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'fevicon/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'fevicon/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'fevicon/favicon-16x16.png' %}">
+    <link rel="manifest" href=" {% static 'fevicon/site.webmanifest' %}">
+    <link rel="mask-icon" href="{% static 'fevicon/safari-pinned-tab.svg' %}" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-bg: #111111;
+            --color-text: #EAEAEA;
+            --color-text-muted: #a0a0a0;
+            --color-primary: #9D00FF; /* Vibrant Purple */
+            --color-primary-light: #bb63ff;
+            --color-border: #444444;
+            --font-base: "Bai Jamjuree", sans-serif;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-base);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        .text-brand {
+            color: var(--color-primary) !important;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--color-primary-light);
+        }
+
+        section {
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+
+        .full-height {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        main#content-wrapper {
+            padding-left: 0; /* <-- 1. THIS IS THE FIRST CHANGE */
+        }
+
+        .navbar {
+            background-color: rgba(17, 17, 17, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .card-custom {
+            background-color: rgba(34, 34, 34, 0.5);
+            border: 1px solid var(--color-border);
+            height: 100%;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-custom p {
+            flex-grow: 1; /* Makes text take available space */
+        }
+        
+        .card-custom .btn {
+            margin-right: 8px; /* Add spacing between buttons */
+        }
+        
+        /* Ensure modal text is readable on dark background */
+        .modal-content {
+            background-color: #222;
+            color: var(--color-text);
+        }
+        .modal-header {
+            border-bottom: 1px solid var(--color-border);
+        }
+        .modal-footer {
+            border-top: 1px solid var(--color-border);
+        }
+        .btn-close {
+            background-color: #fff; /* Make close button visible */
+        }
+
+        .btn-brand {
+            background-color: var(--color-primary);
+            color: #fff !important;
+            border: none;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            padding: 14px 32px;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+        
+        footer {
+            background-color: #000;
+            color: var(--color-text-muted);
+            border-top: 1px solid var(--color-border);
+            padding: 2.5rem 0;
+        }
+        
+        /* Sidebar */
+        .sidebar-nav {
+            position: fixed;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            width: 90px;
+            background: rgba(34, 34, 34, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 0;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+        }
+        .sidebar-links { display: flex; flex-direction: column; gap: 24px; width: 100%; align-items: center; }
+        .sidebar-link { display: flex; flex-direction: column; align-items: center; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; transition: background 0.2s, color 0.2s; padding: 8px 0; border-radius: 8px; width: 100%; text-align: center; }
+        .sidebar-link:hover, .sidebar-link:focus { 
+            background: var(--color-primary); 
+            color: #fff; /* This ensures the text stays white on hover */
+        }
+        .sidebar-icon.large-letter { font-size: 2rem; font-weight: bold; }
+        .sidebar-text { font-size: 12px; }
+        @media (max-width: 1200px) { 
+            .sidebar-nav { display: none; } 
+            main#content-wrapper {
+                padding-left: 0; 
+            }
+        }
+        
+        .social-icons a {
+            font-size: 1.5rem;
+            margin-left: 1rem;
+        }
+        
+        .contact-socials a {
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+        }
+        .contact-socials svg {
+            fill: var(--color-primary);
+            transition: all 0.3s ease;
+        }
+        .contact-socials a:hover svg {
+            fill: var(--color-primary-light);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="particles-js"></div>
+
+{% comment %} <aside id="sidebar-nav" class="sidebar-nav">
+    <nav class="sidebar-links">
+        <a href="{% url 'events' %}" class="sidebar-link">
+            <span class="sidebar-icon large-letter">E</span>
+            <span class="sidebar-text">EVENTS</span>
+        </a>
+
+        <a href="{% url 'competitions' %}" class="sidebar-link">
+            <span class="sidebar-icon large-letter">C</span>
+            <span class="sidebar-text">COMPI</span>
+        </a>
+
+        <a href="{% url 'symposium' %}" class="sidebar-link">
+            <span class="sidebar-icon large-letter">S</span>
+            <span class="sidebar-text">SYMPO</span>
+        </a>
+    </nav>
+</aside> {% endcomment %}
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="static/Collection-1.png" alt="Aakaar Logo" style="height: 50px; width: auto;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                    <!-- <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#competitions" class="nav-link">Competitions</a></li>
+                    <li class="nav-item"><a href="https://crportal.aakaariitb.org.in/cr/" class="nav-link">CR Portal</a></li> <li class="nav-item"><a href="#contact" class="nav-link">Contact Us</a></li>
+                </ul>
+                {% comment %} {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn btn-brand ms-lg-3">Dashboard</a>
+                <a href="{% url 'logout' %}" class="btn btn-outline-light ms-lg-2">Logout</a>
+                {% else %}
+                <a href="{% url 'login_register' %}" class="btn btn-brand ms-lg-3">Login / Register</a>
+                {% endif %} {% endcomment %} -->
+            </div>
+        </div>
+    </nav> 
+     
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">Coming soon!</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <img src="https://github.com/hvm0901/AakaarStatic/assets/135495501/ab6dc93e-ed46-48fb-847e-924d0a44cddd" class="img-fluid" alt="">
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+    </div>
+    
+    <main id="content-wrapper">
+
+        <section id="hero" class="full-height text-center">
+            <div class="container">
+                <div class="row" data-aos="fade-up">
+                    <div class="col-lg-10 mx-auto">
+                        <h1 class="display-1 fw-bold text-brand">Coming Soon</h1>
+                        <!-- <p class="lead mt-4 mb-5">Aakaar in its 16th edition is all set to scale new prominences with many competitions. It instigates students to innovate, create, and learn better.</p> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+            <aside id="sidebar-nav" class="sidebar-nav">
+        <nav class="sidebar-links">
+            <a href="{% url 'events:index' %}" class="sidebar-link">
+                <span class="sidebar-icon large-letter">E</span>
+                <span class="sidebar-text">EVENTS</span>
+            </a>
+            <a href="{% url 'compi:index' %}" class="sidebar-link">
+                <span class="sidebar-icon large-letter">C</span>
+                <span class="sidebar-text">COMPI</span>
+            </a>
+            <a href="{% url 'sympo:index' %}" class="sidebar-link">
+                <span class="sidebar-icon large-letter">S</span>
+                <span class="sidebar-text">SYMPO</span>
+            </a>
+        </nav>
+    </aside>
+<!-- 
+        <section id="about">
+            <div class="container" data-aos="fade-up">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="display-5 fw-bold">About <span class="text-brand">Our Competitions</span></h1>
+                        <p class="mt-4" style="text-align: left;">
+                            Aakaar IIT Bombay is the annual technical festival of the Department of Civil
+                            Engineering IIT Bombay. Aakaar is acting as an excellent platform for students across
+                            the country, giving them opportunities to showcase and enhance their skills at the
+                            highest level since its inception in 2009.
+                            <br> <br>Aakaar is Asia's largest Civil Engineering festival. Many exciting competitions are held
+                            in Aakaar, such as the International Civil Engineering Symposium, Bridge-It, ConquerIt, Civil Engineering National Exhibition, ENVIZN, and Smart Pitch, letting students
+                            compete and enhance their practical skills and knowledge. As a part of a knowledgesharing endeavor, many software workshops are conducted, viz, E-Tabs, Autodesk Civil
+                            3D, Staad-Pro, BIM, Revit, etc. A national-level Civil Engineering Quiz Competition
+                            is conducted every year named LogiQ. And many more fun events are a part of Aakaar,
+                            making learning fun. In its 16th edition, it is all set to scale new heights, with many
+                            recent events and competitions providing an excellent platform for aspiring civil
+                            engineers to explore and learn about the stream's vastness. It instigates students to
+                            innovate, create, and learn through exciting events and competitions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="competitions">
+            <div class="container">
+                <div class="row text-center pb-4" data-aos="fade-up">
+                    <div class="col-lg-8 mx-auto">
+                        <h1 class="display-5 fw-bold">Our <span class="text-brand">Competitions</span></h1>
+                    </div>
+                </div>
+                
+                <div class="row gy-4 mt-4">
+
+                    <div class="col-md-6" data-aos="fade-up">
+                        <div class="card-custom">
+                            <h2>Industrial Design Problem</h2>
+                            <p>Address challenges from industry leaders, emphasizing innovation and advanced solutions for complex technical issues in civil construction, shaping the future through a unique learning expedition.</p>
+                            <h4 class="text-brand">Prize: INR 20,000</h4>
+                            <div class="mt-3">
+                                <a href="idp" class="btn btn-outline-light">Explore</a>
+                                {% if user.is_authenticated %}
+                                <a href="/Users/het/Desktop/main2/apps/compi/templates/idp.html" class="btn btn-outline-light">Register</a>
+                                {% else %}
+                                <a href="{% provider_login_url 'google' %}" class="btn btn-brand">Sign Up</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-custom">
+                            <h2>BridgeIT</h2>
+                            <p>Launching the most awaited competition of Aakaar, IIT Bombay, Bridge it. This year's bridge features designing and constructing the most efficient truss popsicle bridge with certain specifications.</p>
+                            <h4 class="text-brand">Prize: INR 50,000</h4>
+                            <div class="mt-3">
+                                <a href="bridgeit" class="btn btn-outline-light">Explore</a>
+                                {% if user.is_authenticated %}
+                                    {% if is_filled_bridgeit %}
+                                    <a href="#"><button class="btn btn-success" disabled type="button">Registered</button></a>
+                                    {% else %}
+                                    <a href="/Users/het/Desktop/main2/apps/compi/templates/bridgeit.html"> <button class="btn btn-outline-light" type="button">Register</button></a>
+                                    {% endif %}
+                                {% else %}
+                                <a href="{% provider_login_url 'google' %}" class="btn btn-brand">Sign Up</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-custom">
+                            <h2>ConquerIT</h2>
+                            <p>This year AAKAAR presents you to investigate pervious concrete with high flexural strength and highly permeable beam structure. As a budding civil engineer... get introduced to pervious concrete.</p>
+                            <h4 class="text-brand">Prize: INR 25,000</h4>
+                            <div class="mt-3">
+                                <a href="conquerit" class="btn btn-outline-light">Explore</a>
+                                {% if user.is_authenticated %}
+                                    {% if is_filled_conquerit %}
+                                    <a href="#"><button class="btn btn-success" disabled type="button">Registered</button></a>
+                                    {% else %}
+                                    <a href=""><button class="btn btn-danger" disabled type="button">Registrations Closed</button></a> 
+                                    {% endif %}
+                                {% else %}
+                                <a href="{% provider_login_url 'google' %}" class="btn btn-brand">Sign Up</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-custom">
+                            <h2>SeismiC</h2>
+                            <p>Design an efficient and sustainable earthquake resistant structure using simple popsicle sticks. The competition aims to promote the study of earthquake engineering among students.</p>
+                            <h4 class="text-brand">Prize: INR 40,000</h4>
+                            <div class="mt-3">
+                                <a href="seismic" class="btn btn-outline-light">Explore</a>
+                                {% if user.is_authenticated %}
+                                    {% if is_filled_seismic %}
+                                    <a href="#"><button class="btn btn-success" disabled type="button">Registered</button></a> 
+                                    {% else %}
+                                    <a href=""><button class="btn btn-danger" disabled type="button">Registrations Closed</button></a> 
+                                    {% endif %}
+                                {% else %}
+                                <a href="{% provider_login_url 'google' %}" class="btn btn-brand">Sign Up</a> 
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="card-custom">
+                            <h2>LOGIQ - Phase 3</h2>
+                            <p>LogiQ is an online quiz series for civil engineering students. The competition deals with topics varying from basic Civil Engineering concepts to advanced engineering ideas.</p>
+                            <h4 class="text-brand">Prize: INR 20,000</h4>
+                            <div class="mt-3">
+                                <a href="logiq" class="btn btn-outline-light">Explore</a>
+                                {% if user.is_authenticated %}
+                                    {% if is_filled %}
+                                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                        Final Results
+                                    </button>
+                                    {% else %}
+                                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                        Final Results
+                                    </button>
+                                    <a><button class="btn btn-danger" type="button" disabled>Registration closed</button></a>
+                                    {% endif %}
+                                {% else %}
+                                <a href="{% provider_login_url 'google' %}" class="btn btn-brand">Sign Up</a> 
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="row text-center pb-4" data-aos="fade-up">
+                    <div class="col-lg-8 mx-auto">
+                        <h1 class="display-5 fw-bold">Contact <span class="text-brand">Us</span></h1>
+                    </div>
+                </div>
+                <div class="row gy-4 justify-content-center mt-4">
+                    <div class="col-lg-4 col-sm-6" data-aos="fade-up">
+                        <div class="team-member text-center">
+                            <img class="mx-auto rounded-circle" src="https://github.com/hvm0901/AakaarStatic/assets/135495501/22f2931d-7d13-4d5e-9489-cc979744b6ca" alt="T. Vivek Vardhan Reddy" style="width: 180px; height: 180px; object-fit: cover; border: 4px solid var(--color-border);">
+                            <h5 class="mt-3">T. Vivek Vardhan Reddy</h5>
+                            <p class="text-brand">Competitions Manager</p>
+                            <div class="contact-socials">
+                                <a class="mx-2" href="tel:7032519647"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"></path>
+                                </svg></a>
+                                <a class="mx-2" href="mailto:competition.aakaariitb@gmail.com" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" class="bi bi-envelope" viewBox="0 0 16 16">
+                                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"></path>
+                                </svg></a>
+                                <a class="mx-2" href="https://www.linkedin.com/in/vivekvardhan-reddy-407341285?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" class="bi bi-linkedin" viewBox="0 0 16 16">
+                                    <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"></path>
+                                </svg></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="team-member text-center">
+                            <img class="mx-auto rounded-circle" src="https://github.com/hvm0901/AakaarStatic/assets/135495501/08c37498-1d89-4c81-8dce-ce9608767db0" alt="Bibhuti Kumar Mishra" style="width: 180px; height: 180px; object-fit: cover; border: 4px solid var(--color-border);">
+                            <h5 class="mt-3">Bibhuti Kumar Mishra</h5>
+                            <p class="text-brand">Competitions Manager</p>
+                            <div class="contact-socials">
+                                <a class="mx-2" href="tel:7970893372" ><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"></path>
+                                </svg></a>
+                                <a class="mx-2" href="mailto:competition.aakaariitb@gmail.com" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" class="bi bi-envelope" viewBox="0 0 16 16">
+                                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"></path>
+                                </svg></a>
+                                <a class="mx-2" href="https://www.linkedin.com/in/bibhuti-kumar-mishra-49564b241?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" class="bi bi-linkedin" viewBox="0 0 16 16">
+                                    <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"></path>
+                                </svg></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+    </main>
+
+    <!-- <footer>
+        <div class="container">
+            <div class="row gy-4 justify-content-center align-items-center flex-column text-center">
+                <div class="col-auto">
+                    <p class="mb-0">© Aakaar, IIT Bombay 2023-24</p>
+                </div>
+                <div class="col-auto social-icons">
+                    <a href="https://twitter.com/aakaariitb" target="_blank"><i class="bi bi-twitter"></i></a>
+                    <a href="https://www.instagram.com/aakaar_iitbombay/" target="_blank"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com/AakaariitBombay" target="_blank"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.linkedin.com/company/aakaariitb/" target="_blank"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer> -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+  <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                offset: 100,
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+            });
+
+            if (document.getElementById('particles-js')) {
+                particlesJS('particles-js', 
+                {
+                  "particles": {
+                    "number": {
+                      "value": 50,
+                      "density": {
+                        "enable": true,
+                        "value_area": 800
+                      }
+                    },
+                    "color": {
+                      "value": "#9D00FF"
+                    },
+                    "shape": {
+                      "type": "circle"
+                    },
+                    "opacity": {
+                      "value": 0.5,
+                      "random": true
+                    },
+                    "size": {
+                      "value": 5,
+                      "random": true
+                    },
+                    "line_linked": {
+                      "enable": false,
+                    },
+                    "move": {
+                      "enable": true,
+                      "speed": 1.5,
+                      "direction": "none",
+                      "random": true,
+                      "straight": false,
+                      "out_mode": "out",
+                      "bounce": false
+                    }
+                  },
+                  "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                      "onhover": {
+                        "enable": true,
+                        "mode": "bubble"
+                      },
+                      "onclick": {
+                        "enable": false
+                      },
+                      "resize": true
+                    },
+                    "modes": {
+                      "bubble": {
+                        "distance": 250,
+                        "size": 5,
+                        "duration": 2,
+                        "opacity": 0.8,
+                        "speed": 3
+                      }
+                    }
+                  },
+                  "retina_detect": true
+                });
+            }
+        });
+    </script>
+</body>
+</html>

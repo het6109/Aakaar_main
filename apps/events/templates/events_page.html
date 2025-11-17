@@ -1,0 +1,874 @@
+{% load socialaccount %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aakaar in its 16th edition apart from the nerve-wrecking competitions, Aakaar also provides a fine opportunity to try your hands at professional softwares, get insight from pre-eminent industrialists and academicians through lecture series, opportunity to visit the best equipped laboratories in the country and get creative with your knowledge to have fun with total strangers. It presents an exceptional platform for aspiring civil engineers to explore and understand about the vastness of the stream. It instigates students to innovate, create, and learn better.The Main purpose of the fest is to promote cross cultural miscellany and provide a joint platform for students of the Civil Engineering Fraternity from all strata of society to interact and assist the flow of knowledge.
+    ">
+    <meta name="keywords" content="Aakaar, Cenex, Exhibition, Civil Engineering Exhibition, Civil Engineering offline, Prototype, IIT, IITB, IIT Bombay, Technical Festival, Asia’s largest, Pan India, Civil, Civil Engineering, Events, Researchers,Industrialist,Showcase,Student,Professionals,Civil Engineering Events, Department Festival, Department,Festival, Fest,Department Fest,Civil Engineering IIT Bombay, Dream, Construct,Innovate,Simulation models,Sample,Innovation, Engineering, Tech, Event, India, National level Exhibition, Bombay, Mumbai, Technology, Indian Institute of Technology, Opportunity, B.Tech, M.Tech, PhD, diploma, tech festival, Explore, knowledge, chance, offline, CENEX- Aakaar | IIT Bombay, prizes, explore, civil, Aakaar IITB, Aakaar 15th Edition, Aakaar IIT Bombay
+    ">
+    <title>Events | AAKAAR - IIT Bombay</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'fevicon/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'fevicon/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'fevicon/favicon-16x16.png' %}">
+    <link rel="manifest" href=" {% static 'fevicon/site.webmanifest' %}">
+    <link rel="mask-icon" href="{% static 'fevicon/safari-pinned-tab.svg' %}" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    
+
+
+    <style>
+        /* 1. VARIABLES & NEW COLOR SCHEME */
+        :root {
+            --color-bg: #111111;
+            --color-text: #EAEAEA;
+            --color-text-muted: #a0a0a0;
+            --color-primary: #9D00FF;
+            /* Vibrant Purple */
+            --color-primary-light: #bb63ff;
+            --color-border: #444444;
+            --font-base: "Bai Jamjuree", sans-serif;
+        }
+
+        /* 2. GENERAL & TYPOGRAPHY */
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-base);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        .display-4 {
+            font-size: 3.5rem;
+        }
+
+        .display-5 {
+            font-size: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .display-4 {
+                font-size: 2.5rem;
+            }
+
+            .display-5 {
+                font-size: 2.2rem;
+            }
+        }
+
+        p,
+        .lead {
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+
+        .text-brand {
+            color: var(--color-primary) !important;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--color-primary-light);
+        }
+
+        /* 3. LAYOUT & SECTIONS */
+        section {
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+
+        .full-height {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        main#content-wrapper {
+            padding-left: 0;
+            /* Centered layout */
+        }
+
+        /* 4. NAVIGATION (NAVBAR) */
+        .navbar {
+            background-color: rgba(17, 17, 17, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .navbar-brand img {
+            height: 50px !important;
+            width: auto;
+            max-width: 150px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 8px 16px !important;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 1rem; /* Adjusted for consistency */
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: #fff !important;
+            background-color: var(--color-primary) !important;
+        }
+
+        @media (min-width: 992px) {
+            .navbar {
+                min-height: 80px;
+            }
+        }
+
+        /* 5. CARDS, BUTTONS & UI ELEMENTS */
+        .card-custom {
+            background-color: rgba(34, 34, 34, 0.5);
+            border: 1px solid var(--color-border);
+            height: 100%;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primary);
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-weight: 700;
+        }
+        
+        .btn-brand {
+            background-color: var(--color-primary);
+            color: #fff !important;
+            border: none;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            padding: 14px 32px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-brand:hover {
+            background-color: var(--color-primary-light);
+            transform: translateY(-3px);
+            color: #fff !important;
+        }
+
+        .iconbox {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: #fff;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* 6. SPECIFIC SECTIONS */
+        /* Team Section */
+        .team-member {
+            text-align: center;
+            padding: 2rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .team-member img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--color-border);
+            transition: all 0.4s ease;
+        }
+
+        .team-member:hover img {
+            border-color: var(--color-primary);
+            transform: scale(1.05);
+        }
+
+        .team-member h4 {
+            color: var(--color-text);
+            margin-top: 1.5rem;
+        }
+
+        .team-member p {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        /* Unique styles from Events page */
+        .text-logo {
+            font-family: '';
+            font-size: 105px;
+            line-height: .5em;
+            text-transform: uppercase;
+            filter: drop-shadow(0.4rem 0.4rem 0.45rem rgba(0, 0, 30, 0.5));
+        }
+
+        @media screen and (min-width: 430px) {
+            .text-logo {
+                font-family: '';
+                font-size: 190px;
+                line-height: .5em;
+                text-transform: uppercase;
+                filter: drop-shadow(0.4rem 0.4rem 0.45rem rgba(0, 0, 30, 0.5));
+            }
+        }
+        
+        /* start: Gallery Section (Adapted) */
+        .gallery-section {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 940px;
+            height: 100%;
+            /* Changed var(--primary) to var(--color-bg) */
+            background-image: linear-gradient(90deg, var(--color-bg) 50%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gallery-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+             /* Changed var(--primary) to var(--color-bg) */
+            background-image: linear-gradient(0deg, var(--color-bg), transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .gallery-wrapper {
+            position: relative;
+        }
+
+        .gallery-content {
+            position: absolute;
+            top: 50px;
+            left: 0;
+            width: 440px;
+            height: 75%;
+            display: flex;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .gallery-content h1 {
+            font-size: 36px;
+            color: #FDEDF0;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .gallery-content p {
+            color: var(--color-text-muted); /* Changed to theme color */
+            line-height: 1.5;
+        }
+
+        .gallery-images-box {
+            padding-left: 300px;
+            min-height: 500px;
+            height: 100vh;
+        }
+
+        .gallery-images-wrapper {
+            display: flex;
+            transform: rotateZ(15deg);
+        }
+
+        .gallery-images {
+            margin-top: -100px;
+            margin-right: 32px;
+            animation: animate var(--duration, 10s) infinite linear;
+        }
+
+        .gallery-images:hover {
+            animation-play-state: paused;
+        }
+
+        .gallery-images a {
+            display: block;
+            width: 160px;
+            height: 160px;
+            margin-bottom: 32px;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all .3s;
+        }
+
+        .gallery-images a:hover {
+            transform: scale(1.1);
+            /* Adapted to purple theme */
+            box-shadow: 0 0 0 4px var(--color-bg), 0 0 0 6px var(--color-primary);
+        }
+
+        .gallery-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-images img {
+            filter: brightness(80%);
+            /* Adjust the default brightness for laptops and PCs */
+        }
+
+        /* Media query for mobile devices */
+        @media only screen and (max-width: 767px) {
+            .gallery-images img {
+                filter: brightness(30%);
+                /* Adjust the brightness for mobile devices */
+            }
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        /* end: Gallery Section */
+
+        /* start: Breakpoints */
+        @media screen and (max-width: 1400px) {
+            .container {
+                max-width: 1160px;
+            }
+        }
+
+        @media screen and (max-width: 1200px) {
+            .container {
+                max-width: 940px;
+            }
+        }
+
+        @media screen and (max-width: 991px) {
+            .container {
+                max-width: 720px;
+            }
+
+            .gallery-images-box {
+                padding-left: 100px;
+            }
+
+            .gallery-section::before {
+                width: 720px;
+            }
+
+        }
+
+        @media screen and (max-width: 767px) {
+            .container {
+                max-width: 540px;
+            }
+
+            .gallery-content {
+                width: 100%;
+                height: auto;
+                padding: 48px 0 24px;
+            }
+
+            .gallery-images-box {
+                padding-left: 0;
+                margin-left: -300px;
+                min-height: 700px;
+            }
+
+            .gallery-section::before {
+                background-image: linear-gradient(180deg, var(--color-bg) 40%, transparent 100%);
+                height: 500px;
+            }
+        }
+        /* end: Breakpoints */
+
+
+        /* 7. FOOTER & SCROLLBAR */
+        footer {
+            background-color: #000;
+            color: var(--color-text-muted);
+            border-top: 1px solid var(--color-border);
+            padding: 2.5rem 0;
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            color: var(--color-text-muted);
+        }
+        .social-icons a:hover {
+            color: var(--color-primary);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 4px;
+        }
+        
+        /* Modal Fixes */
+        .modal-content {
+            background-color: #222;
+            color: var(--color-text);
+        }
+        .modal-header {
+            border-bottom: 1px solid var(--color-border);
+        }
+        .modal-footer {
+            border-top: 1px solid var(--color-border);
+        }
+        .btn-close {
+            background-color: #fff; /* Make close button visible */
+        }
+        .modal-body li {
+            color: var(--color-text-muted); /* Make modal text readable */
+        }
+
+    </style>
+
+</head>
+
+<body>
+    
+    {% load static %}
+
+    <div id="particles-js"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="https://aakaar.org.in">
+                <img src="static/Collection-1.png" alt="Aakaar Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+                    
+                    <!-- <li class="nav-item"><a href="https://crportal.aakaariitb.org.in/cr/" class="nav-link">CR Portal</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact Us</a></li>
+                </ul>
+                {% if user.is_authenticated %}
+                <a class="btn btn-brand ms-lg-3" href="{% url 'account_logout' %}">Logout</a>
+                {% else %}
+                <a class="btn btn-brand ms-lg-3" href="{% provider_login_url 'google' %}">Login</a> -->
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    
+    
+
+    <main id="content-wrapper">
+
+
+        <section id="hero" class="full-height text-center">
+            <div class="container">
+                <div class="row" data-aos="fade-up">
+                    <div class="col-lg-10 mx-auto">
+                        <h1 class="display-1 fw-bold text-brand">Coming Soon</h1>
+                        <!-- <p class="lead mt-4 mb-5">Aakaar in its 16th edition is all set to scale new prominences with many competitions. It instigates students to innovate, create, and learn better.</p> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- <section class="gallery-section">
+            <div class="container">
+                <div class="gallery-wrapper">
+                    <div class="gallery-content">
+                        <div style=" margin-top:5px">
+                            <h2 class="text-left display-5 text-white ">WELCOME</h2>
+                            <h2 class="text-left display-5 text-white ">TO</h2>
+                            <h2 class="text-left display-5 text-white ">AAKAAR</h2>
+                            <h2 class="text-left display-5 text-brand">EVENTS</h2>
+
+                            <p class="lead mb-4" style="font-size: 1.15rem; font-weight: 400;">Aakaar IIT Bombay, the annual technical festival of the Department of Civil
+                                Engineering, has been a beacon of excellence since its inception in 2009. <br>It stands as
+                                Asia's largest Civil Engineering festival, providing a stellar platform for students
+                                nationwide to showcase and elevate their skills to the highest level.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="gallery-images-box">
+                        <div class="gallery-images-wrapper">
+                            <div class="gallery-images" style="--duration: 10s;">
+                                <a href="#"><img src="/static/d1.jpg" alt=""></a>
+                                <a href="#"><img src="/static/d2.jpg" alt=""></a>
+                                <a href="#"><img src="/static/d4.jpg" alt=""></a>
+                                <a href="#"><img src="/static/d5.jpg" alt=""></a>
+                                <a href="#"><img src="/static/d6.jpg" alt=""></a>
+                                <a href="#"><img src="/static/d7.jpg" alt=""></a>
+                                <a href="#"><img src="/static/d8.jpg" alt=""></a>
+                                <a href="#"><img src="/static/d9.jpg" alt=""></a>
+                            </div>
+                            <div class="gallery-images" style="--duration: 15s;">
+                                <a href="#"><img src="/static/a1.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a2.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a3.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a4.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a5.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a6.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a8.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a9.jpg" alt=""></a>
+                            </div>
+                            <div class="gallery-images" style="--duration: 20s;">
+                                <a href="#"><img src="/static/a10.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a11.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a12.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a13.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a14.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a15.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a16.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a17.jpg" alt=""></a>
+                                <a href="#"><img src="/static/a18.jpg" alt=""></a>
+                            </div>
+                            <div class="gallery-images" style="--duration: 10s;">
+                                <a href="#"><img src="/static/image4.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image5.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image6.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image7.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image8.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image9.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image1.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image2.jpg" alt=""></a>
+                                <a href="#"><img src="/static/image3.jpg" alt=""></a>
+                                <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_RkTAIxVDNS-0jpIGSQW-YKFnwmvzTMQsnA&usqp=CAU" alt=""></a>
+                                <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjgxBGso5naPw5GfTw0YxImio6KLDv45nOcc-1acAQoE76uGEdT_0SfN7xqtCXCCSHsNQ&usqp=CAU" alt=""></a>
+                                <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqwHfgjutwfdQxqGHudBoBPxASGC-NfH-b2m0fz0Jrz0Dtz-8ZcG7Dq4m7T5gjOiGEL1w&usqp=CAU" alt=""></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="container" id="about">
+            <div class="text-center" style="padding-top: 120px;"> <h1 class="text-brand display-4 fw-bold">ABOUT US</h1>
+            </div>
+            <p style="margin-top: 13px;">
+                Aakaar IIT Bombay is the annual technical festival of the Department of Civil Engineering IIT Bombay. With a variety of innovative and exciting events, we uphold the legacy of conducting inter college civil events with the best ideas and creativity from every Civil enthusiast from best institutions of the nation adding more creative and mind tinkering events this year. Events like Lectures, Workshops, Civil Engineering National Exhibition(CENEX), Civil Expo and many more fun events are a part of Aakaar, making learning fun. In its 15th edition, it is all set to scale new heights, with many recent events and competitions providing an excellent platform for aspiring civil engineers to explore and learn about the stream's vastness. It instigates students to innovate, create and learn through exciting events and competitions.
+            </p>
+        </div>
+        
+
+        <section id="events" class="full-height px-lg-5">
+            <div class="container">
+
+                <div class="text-center">
+                    <h1 class="text-brand display-4 fw-bold">EVENTS</h1>
+                </div>
+                
+                <div class="row gy-4" style="margin-top: 2rem;">
+                    <div class="col-md-4" data-aos="fade-up">
+                        <div class="card-custom">
+                            <div class="iconbox rounded-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-shop-window" viewBox="0 0 16 16">
+                                    <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.371 2.371 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976l2.61-3.045zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0zM1.5 8.5A.5.5 0 0 1 2 9v6h12V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5zm2 .5a.5.5 0 0 1 .5.5V13h8V9.5a.5.5 0 0 1 1 0V13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a.5.5 0 0 1 .5-.5z" />
+                                </svg>
+                            </div>
+                            <h5 class="mt-4 mb-2">CENEX</h5>
+                            <p>Civil Engineering National Exhibition: A national-level exhibition
+                                showcasing groundbreaking research and projects in civil engineering. </p>
+                            
+                            {% if user.is_authenticated %}
+                                {% if is_filled_cenex %}
+                                <a href="cenex" class="btn btn-success" disabled>Registrations Closed</a>
+                                {% else %}
+                                <a class="btn btn-brand" href="cenex">Register</a>
+                                {% endif %}
+                            {% else %}
+                            <a href="{% provider_login_url 'google' %}" class="btn btn-brand">Register</a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-custom">
+                            <div class="iconbox rounded-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-tools" viewBox="0 0 16 16">
+                                    <path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3c0-.269-.035-.53-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814L1 0Zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708ZM3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026L3 11Z" />
+                                </svg>
+                            </div>
+                            <h5 class="mt-4 mb-2">Workshops</h5>
+                            <p>In order to have hands-on experience of various softwares in the field of simulations and design with construction processes, we offer workshops.
+                            </p>
+                            <a class="btn btn-brand" href="workshops">Explore</a>
+                            <a class="btn btn-outline-light mt-2" data-bs-toggle="modal" data-bs-target="#staticBackdropWorkshop">RULES</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-custom">
+                            <div class="iconbox rounded-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-buildings-fill" viewBox="0 0 16 16">
+                                    <path d="M15 .5a.5.5 0 0 0-.724-.447l-8 4A.5.5 0 0 0 6 4.5v3.14L.342 9.526A.5.5 0 0 0 0 10v5.5a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V14h1v1.5a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5V.5ZM2 11h1v1H2v-1Zm2 0h1v1H4v-1Zm-1 2v1H2v-1h1Zm1 0h1v1H4v-1Zm9-10v1h-1V3h1ZM8 5h1v1H8V5Zm1 2v1H8V7h1ZM8 9h1v1H8V9Zm2 0h1v1h-1V9Zm-1 2v1H8v-1h1Zm1 0h1v1h-1v-1Zm3-2v1h-1V9h1Zm-1 2h1v1h-1v-1Zm-2-4h1v1h-1V7Zm3 0v1h-1V7h1Zm-2-2v1h-1V5h1Zm1 0h1v1h-1V5Z" />
+                                </svg>
+                            </div>
+                            <h5 class="mt-4 mb-2">Lab Visits</h5>
+                            <p>Aakaar organizes educational lab visits to various laboratories to introduce the students to the latest developments and evolving technologies.
+                            </p>
+                            <a class="btn btn-brand" href="labvisit">EXPLORE</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-custom">
+                            <div class="iconbox rounded-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-person-video3" viewBox="0 0 16 16">
+                                    <path d="M14 9.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-6 5.7c0 .8.8.8.8.8h6.4s.8 0 .8-.8-.8-3.2-4-3.2-4 2.4-4 3.2Z" />
+                                    <path d="M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h5.243c.122-.326.295-.668.526-1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v7.81c.353.23.656.496.91.783.059-.187.09-.386.09-.593V4a2 2 0 0 0-2-2H2Z" />
+                                </svg>
+                            </div>
+                            <h5 class="mt-4 mb-2">Lectures</h5>
+                            <p>The Aakaar lecture series, renowned globally, unites experts in civil engineering for insightful discussions and knowledge dissemination.
+                            </p>
+                            <a class="btn btn-brand" href="https://events.aakaar.org.in/lecture_series">EXPLORE</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                        <div class="card-custom">
+                            <div class="iconbox rounded-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" viewBox="0 0 640 512">
+                                    <path d="M144 160c-44.2 0-80-35.8-80-80S99.8 0 144 0s80 35.8 80 80s-35.8 80-80 80zm368 0c-44.2 0-80-35.8-80-80s35.8-80 80-80s80 35.8 80 80s-35.8 80-80 80zM0 298.7C0 239.8 47.8 192 106.7 192h42.7c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0H21.3C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7h42.7C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3H405.3zM416 224c0 53-43 96-96 96s-96-43-96-96s43-96 96-96s96 43 96 96zM128 485.3C128 411.7 187.7 352 261.3 352H378.7C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7H154.7c-14.7 0-26.7-11.9-26.7-26.7z" />
+                                </svg>
+                            </div>
+                            <h5 class="mt-4 mb-2">Panel Discussion</h5>
+                            <p>Aakaar's main event features a flagship round-table with prominent figures from diverse Civil Engineering sectors. Join the dynamic conversation.
+                            </p>
+                            <a class="btn btn-outline-light" disabled>Coming Soon</a>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                        <div class="card-custom">
+                            <div class="iconbox rounded-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-easel" viewBox="0 0 16 16">
+                                    <path d="M8 0a.5.5 0 0 1 .473.337L9.046 2H14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1.85l1.323 3.837a.5.5 0 1 1-.946.326L11.092 11H8.5v3a.5.5 0 0 1-1 0v-3H4.908l-1.435 4.163a.5.5 0 1 1-.946-.326L3.85 11H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4.954L7.527.337A.5.5 0 0 1 8 0zM2 3v7h12V3H2z" />
+                                </svg>
+                            </div>
+                            <h5 class="mt-4 mb-2">Civil Expo</h5>
+                            <p>Civil Expo provides a grand platform for Civil Engineering Companies to display their products and is also an opportunity for attendees to learn.
+                            </p>
+                            <a class="btn btn-outline-light" disabled>Coming Soon</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <div class="modal fade" id="staticBackdropWorkshop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Rules and Guidelines</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <ol>
+                            <li>Participants will have to register individually for the workshop</li>
+                            <li>Prerequisites for the workshops are a laptop ,notebook and a pen</li>
+                            <li>Certificates from Aakaar,IIT Bombay will be awarded to all the participants </li>
+                            <li>Participants must be present during all the sessions of the workshop failing this criteria participants will not be given any certificate</li>
+                        </ol>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <section id="contact" class="page-section py-1" id="team">
+            <div class="container">
+                <div class="text-center">
+                    <h1 class="text-brand display-4 fw-bold">CONTACT US</h1>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-5 text-center" data-aos="fade-up">
+                        <div class="team-member">
+                            <img class="mx-auto rounded-circle" src="https://github.com/hvm0901/AakaarStatic/assets/135495501/96d380ed-a34d-47b9-a771-f41fab9f9a05" alt="...">
+                            <h4>Rahul Agarwal</h4>
+                            <p class="text-muted">Events Manager</p>
+                            <a class="btn btn-social mx-2" href="tel:7417242988" style="color: var(--color-primary);"><i class="bi bi-telephone-fill fs-3"></i></a>
+                            <a class="btn btn-social mx-2" href="mailto:rahulagarwal@aakaar.org.in" style="color: var(--color-primary);"><i class="bi bi-envelope-fill fs-3"></i></a>
+                            <a class="btn btn-social mx-2" href="https://www.linkedin.com/in/rahul-agarwal-2a4b1822b/" style="color: var(--color-primary);"><i class="bi bi-linkedin fs-3"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="team-member">
+                            <img class="mx-auto rounded-circle" src="https://github.com/hvm0901/AakaarStatic/assets/135495501/2b8da1a1-cc82-4792-948a-e513ac73db34" alt="...">
+                            <h4>Nisha Meena</h4>
+                            <p class="text-muted">Events Manager</p>
+                            <a class="btn btn-social mx-2" href="tel:7990542750" style="color: var(--color-primary);"><i class="bi bi-telephone-fill fs-3"></i></a>
+                            <a class="btn btn-social mx-2" href="mailto:nishameena@aakaar.org.in" style="color: var(--color-primary);"><i class="bi bi-envelope-fill fs-3"></i></a>
+                            <a class="btn btn-social mx-2" href="https://www.linkedin.com/in/nisha-meena-299970244/" style="color: var(--color-primary);"><i class="bi bi-linkedin fs-3"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+     -->
+    </main>
+
+
+    <!-- <footer>
+        <div class="container">
+            <div class="row gy-4 justify-content-center align-items-center flex-column text-center">
+                <div class="col-auto">
+                    <p class="mb-0">© Aakaar, IIT Bombay 2024</p>
+                </div>
+                <div class="col-auto social-icons">
+                    <a href="https://twitter.com/aakaariitb" target="_blank"><i class="bi bi-twitter"></i></a>
+                    <a href="https://www.instagram.com/aakaar_iitbombay/" target="_blank"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com/AakaariitBombay" target="_blank"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.linkedin.com/company/aakaariitb/" target="_blank"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer> -->
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                offset: 100,
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+            });
+
+            if (document.getElementById('particles-js')) {
+                particlesJS('particles-js', {
+                    "particles": {
+                        "number": {
+                            "value": 50,
+                            "density": {
+                                "enable": true,
+                                "value_area": 800
+                            }
+                        },
+                        "color": {
+                            "value": "#9D00FF"
+                        },
+                        "shape": {
+                            "type": "circle"
+                        },
+                        "opacity": {
+                            "value": 0.5,
+                            "random": true
+                        },
+                        "size": {
+                            "value": 3, /* Made particles smaller */
+                            "random": true
+                        },
+                        "line_linked": {
+                            "enable": false,
+                        },
+                        "move": {
+                            "enable": true,
+                            "speed": 1.5,
+                            "direction": "none",
+                            "random": true,
+                            "straight": false,
+                            "out_mode": "out",
+                            "bounce": false
+                        }
+                    },
+                    "interactivity": {
+                        "detect_on": "canvas",
+                        "events": {
+                            "onhover": {
+                                "enable": true,
+                                "mode": "bubble"
+                            },
+                            "onclick": {
+                                "enable": false
+                            },
+                            "resize": true
+                        },
+                        "modes": {
+                            "bubble": {
+                                "distance": 250,
+                                "size": 5,
+                                "duration": 2,
+                                "opacity": 0.8,
+                                "speed": 3
+                            }
+                        }
+                    },
+                    "retina_detect": true
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
